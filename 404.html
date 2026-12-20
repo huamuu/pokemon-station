@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7c5cff">
+  <title>页面走丢了 · huamuu 宝可梦同人资源站</title>
+  <link rel="icon" type="image/png" href="/pokemon-station/favicon.png">
+  <style>
+    :root { --text: #221f33; --muted: #6e6a85; --bg: #faf8ff; --card: rgba(255,255,255,.88); --border: rgba(124,106,230,.16); }
+    @media (prefers-color-scheme: dark) { :root { --text: #f4f3fb; --muted: #9fa1bd; --bg: #0e101a; --card: rgba(24,27,42,.88); --border: rgba(167,150,255,.16); } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+    .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: .45; pointer-events: none; }
+    .o1 { width: 420px; height: 420px; top: -120px; left: -100px; background: #ff87b2; }
+    .o2 { width: 440px; height: 440px; bottom: -160px; right: -120px; background: #846cff; }
+    .card { position: relative; text-align: center; max-width: 420px; width: 100%; padding: 36px 28px; border-radius: 26px; background: var(--card);
+      border: 1px solid var(--border); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(96,76,168,.12); }
+    .avatar { width: 96px; height: 96px; border-radius: 28px; padding: 4px; background: linear-gradient(135deg,#ff7aa8,#ffd166,#7c5cff); margin: 0 auto 18px;
+      animation: float 3s ease-in-out infinite; }
+    .avatar img { width: 100%; height: 100%; border-radius: 24px; background: #fff; display: block; object-fit: cover; }
+    @keyframes float { 50% { transform: translateY(-8px) rotate(-4deg); } }
+    .code { font-size: 3rem; font-weight: 900; letter-spacing: .04em; background: linear-gradient(135deg,#7c5cff,#ff6b9d); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
+    h1 { font-size: 1.2rem; margin-top: 8px; }
+    p { color: var(--muted); font-size: .92rem; margin-top: 8px; line-height: 1.6; }
+    a { display: inline-block; margin-top: 22px; padding: 10px 22px; border-radius: 12px; color: #fff; font-weight: 800; text-decoration: none;
+      background: linear-gradient(135deg,#7c5cff,#ff6b9d); box-shadow: 0 8px 20px rgba(124,92,255,.3); }
+  </style>
+</head>
+<body>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <main class="card">
+    <div class="avatar"><img src="/pokemon-station/avatar.webp" alt=""></div>
+    <div class="code">404</div>
+    <h1>野生的页面逃跑了！</h1>
+    <p>你要找的页面不存在，可能链接写错了，或者资源已经搬家。</p>
+    <a href="/pokemon-station/">✦ 回到资源站首页</a>
+  </main>
+</body>
+</html>

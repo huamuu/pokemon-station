@@ -3,7 +3,7 @@
     "title": "huamuu · 宝可梦同人资源站",
     "subtitle": "精选宝可梦 PC / GBA 同人游戏与中文汉化整合",
     "author": "huamuu",
-    "notice": "欢迎来到 huamuu 的宝可梦同人资源站 ✨ 点击卡片查看游戏介绍与网盘链接，支持搜索、标签筛选与本地收藏。"
+    "notice": "欢迎来到 huamuu 的宝可梦同人资源站 ✨ 当前为模板演示数据，点击卡片可体验截图、更新日志与网盘下载。"
   },
   "games": [
     {
@@ -15,27 +15,25 @@
       "platform": "PC / RPG Maker XP",
       "tags": ["PC同人", "中文汉化", "RPG", "完结"],
       "cover": "",
-      "authors": {
-        "original": "原作者团队",
-        "translation": "汉化组"
-      },
+      "authors": { "original": "原作者团队", "translation": "汉化组" },
       "description": "这是一条用于展示页面效果的示例游戏数据。你可以直接编辑根目录下的 games.json 文件，将其替换为你的真实宝可梦同人游戏资源信息。",
       "features": [
         "原创地区与全新主线剧情，探索感十足",
         "支持 Mega 进化与多世代宝可梦图鉴",
         "内含完整中文汉化与实用攻略说明"
       ],
+      "images": ["demo-shot-1.webp", "demo-shot-2.webp", "demo-shot-3.webp"],
       "links": [
-        {
-          "name": "百度网盘",
-          "url": "https://pan.baidu.com/",
-          "code": "1234"
-        },
-        {
-          "name": "夸克网盘",
-          "url": "https://pan.quark.cn/",
-          "code": ""
-        }
+        { "name": "百度网盘", "url": "https://pan.baidu.com/", "code": "1234" },
+        { "name": "夸克网盘", "url": "https://pan.quark.cn/", "code": "" }
+      ],
+      "changelog": [
+        { "version": "v1.0.0", "date": "2026-12-20", "items": ["完整剧情汉化完成", "修复部分对话框文字溢出问题", "新增中文字体"] },
+        { "version": "v0.9.0", "date": "2026-11-28", "items": ["前六个道馆剧情汉化", "道具与招式说明汉化"] }
+      ],
+      "faq": [
+        { "q": "打开游戏提示缺少 RGSS 文件怎么办？", "a": "请确认解压完整，并且不要单独移动 Game.exe，需要和 Data / Graphics 等文件夹放在一起。" },
+        { "q": "旧版本存档可以继续用吗？", "a": "一般可以，把旧版本的存档文件复制到新版本游戏目录即可，覆盖前请先备份。" }
       ]
     },
     {
@@ -47,10 +45,7 @@
       "platform": "GBA 模拟器",
       "tags": ["GBA改版", "中文汉化", "高难度"],
       "cover": "",
-      "authors": {
-        "original": "ROM Hack 作者",
-        "translation": "汉化者"
-      },
+      "authors": { "original": "ROM Hack 作者", "translation": "汉化者" },
       "description": "经典绿宝石引擎魔改演示条目，支持多平台 GBA 模拟器运行。修改 version 字段后，用户端卡片右上角会自动亮起「更新」角标。",
       "features": [
         "收录至第九世代图鉴与现代招式特性",
@@ -58,11 +53,34 @@
         "支持随机模式与多种挑战难度选项"
       ],
       "links": [
-        {
-          "name": "夸克网盘",
-          "url": "https://pan.quark.cn/",
-          "code": "abcd"
-        }
+        { "name": "夸克网盘", "url": "https://pan.quark.cn/", "code": "abcd" }
+      ],
+      "changelog": [
+        { "version": "v2.1.0", "date": "2026-12-18", "items": ["新增困难模式", "平衡道馆馆主队伍"] }
+      ]
+    },
+    {
+      "id": "demo-joiplay",
+      "title": "宝可梦：琉璃之境（模板演示）",
+      "subtitle": "Pokemon Azure Realm · 安卓 JoiPlay 可玩",
+      "version": "v0.8.5",
+      "updatedAt": "2026-12-10",
+      "platform": "PC / 安卓 JoiPlay",
+      "tags": ["PC同人", "中文汉化", "连载中"],
+      "cover": "",
+      "authors": { "original": "同人作者", "translation": "汉化组" },
+      "description": "第三条演示数据，用于展示首页「最近更新」推荐位与多平台安装说明。实际使用时请替换或删除。",
+      "features": [
+        "手机端通过 JoiPlay 即可游玩",
+        "半开放世界与多结局分支"
+      ],
+      "install": [
+        "电脑：解压后双击 Game.exe 运行",
+        "安卓：安装 JoiPlay 与 RPG Maker 插件，在 JoiPlay 中添加游戏并选择 Game.exe",
+        "建议手机端在 JoiPlay 设置中开启虚拟按键"
+      ],
+      "links": [
+        { "name": "百度网盘", "url": "https://pan.baidu.com/", "code": "8888" }
       ]
     }
   ]
