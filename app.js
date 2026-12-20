@@ -18,16 +18,6 @@ const STORAGE_NOTICE = 'pkmn_station_notice_dismissed_v1';
 const STORAGE_SORT = 'pkmn_station_sort_v1';
 const STORAGE_VIEW = 'pkmn_station_view_v1';
 
-const COVER_GRADIENTS = [
-  'linear-gradient(135deg, #7c5cff 0%, #c084fc 55%, #ff7aa8 100%)',
-  'linear-gradient(135deg, #3b82f6 0%, #38bdf8 55%, #818cf8 100%)',
-  'linear-gradient(135deg, #f43f5e 0%, #fb7185 55%, #fbbf24 100%)',
-  'linear-gradient(135deg, #10b981 0%, #34d399 55%, #38bdf8 100%)',
-  'linear-gradient(135deg, #8b5cf6 0%, #ec4899 60%, #f97316 100%)',
-];
-
-const POKEBALL_SVG = `<svg class="cover-ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="8"/><path d="M6 50h30M64 50h30" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="13" fill="none" stroke="#fff" stroke-width="8"/></svg>`;
-
 const DEFAULT_INSTALL = {
   gba: [
     '下载并解压资源包，得到 .gba 游戏文件（或补丁 + 原版 ROM）',
@@ -68,20 +58,13 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
-const mqMobile = window.matchMedia('(max-width: 640px)');
 
-/* ========== 工具 ========== */
+/* ========== 像素图标与工具 ========== */
+function pxIcon(name, size = 14) {
+  return `<svg class="px" width="${size}" height="${size}" aria-hidden="true"><use href="#px-${name}"/></svg>`;
+}
 function escapeHtml(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-function hashGradient(id) {
-  let h = 0;
-  for (const ch of String(id || 'pkmn')) h = (h * 31 + ch.codePointAt(0)) >>> 0;
-  return COVER_GRADIENTS[h % COVER_GRADIENTS.length];
-}
-function coverInitial(title) {
-  const t = String(title || '').replace(/^(宝可梦|口袋妖怪|pok[eé]mon)[\s：:·\-]*/i, '').trim();
-  return Array.from(t)[0] || '★';
 }
 function isAbs(u) { return /^(https?:)?\/\/|^data:/i.test(u); }
 function assetUrl(rel, idx = state.sourceIndex) {
@@ -158,10 +141,11 @@ function statusBadge(st) {
 /* ========== 主题 & 视图 ========== */
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  $('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  const use = $('theme-icon').querySelector('use');
+  if (use) use.setAttribute('href', theme === 'dark' ? '#px-sun' : '#px-moon');
   localStorage.setItem(STORAGE_THEME, theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === 'dark' ? '#0d0f18' : '#7c5cff';
+  if (meta) meta.content = theme === 'dark' ? '#191919' : '#ffffff';
 }
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_THEME);
@@ -236,7 +220,7 @@ async function loadGames(force = false) {
   if (changed) localStorage.setItem(STORAGE_SEEN, JSON.stringify(state.seenVersions));
 
   renderAll();
-  if (force) showToast(state.sourceIndex === 0 ? '✨ 资源列表已刷新' : `✨ 已通过 ${SOURCES[state.sourceIndex].name} 加载`);
+  if (force) showToast(state.sourceIndex === 0 ? '资源列表已刷新' : `已通过 ${SOURCES[state.sourceIndex].name} 加载`);
   routeFromHash();
 }
 
@@ -256,7 +240,6 @@ function renderSidebar() {
   $('btn-fav-nav').classList.toggle('active', state.onlyFav);
   $('btn-fav-nav').setAttribute('aria-pressed', String(state.onlyFav));
 
-  // 平台分类
   const cats = new Map([['全部', total]]);
   state.games.forEach((g) => cats.set(g._cat, (cats.get(g._cat) || 0) + 1));
   $('cat-list').innerHTML = [...cats.entries()].map(([name, cnt]) => `
@@ -265,7 +248,6 @@ function renderSidebar() {
       <span class="filter-count">${cnt}</span>
     </button>`).join('');
 
-  // 完结进度
   const statuses = new Map([['全部', total]]);
   state.games.forEach((g) => statuses.set(g._status, (statuses.get(g._status) || 0) + 1));
   $('status-list').innerHTML = [...statuses.entries()].map(([name, cnt]) => `
@@ -274,12 +256,11 @@ function renderSidebar() {
       <span class="filter-count">${cnt}</span>
     </button>`).join('');
 
-  // 标签云（多选）
   const tagMap = new Map();
   state.games.forEach((g) => (g.tags || []).forEach((t) => tagMap.set(t, (tagMap.get(t) || 0) + 1)));
   $('tag-list').innerHTML = [...tagMap.entries()]
     .sort((a, b) => b[1] - a[1])
-    .map(([t, c]) => `<button class="tag-chip ${state.tags.has(t) ? 'active' : ''}" data-tag="${escapeHtml(t)}" type="button"># ${escapeHtml(t)} · ${c}</button>`)
+    .map(([t, c]) => `<button class="tag-chip ${state.tags.has(t) ? 'active' : ''}" data-tag="${escapeHtml(t)}" type="button">${escapeHtml(t)} · ${c}</button>`)
     .join('');
 
   const fc = activeFilterCount();
@@ -291,11 +272,11 @@ function renderSidebar() {
 
 function renderActiveFilters() {
   const chips = [];
-  if (state.onlyFav) chips.push(`<button class="af-chip" data-clear="fav" type="button">★ 我的收藏 ✕</button>`);
-  if (state.category !== '全部') chips.push(`<button class="af-chip" data-clear="cat" type="button">分类：${escapeHtml(state.category)} ✕</button>`);
-  if (state.status !== '全部') chips.push(`<button class="af-chip" data-clear="status" type="button">进度：${escapeHtml(state.status)} ✕</button>`);
-  state.tags.forEach((t) => chips.push(`<button class="af-chip" data-clear-tag="${escapeHtml(t)}" type="button"># ${escapeHtml(t)} ✕</button>`));
-  if (state.query.trim()) chips.push(`<button class="af-chip" data-clear="query" type="button">搜索：${escapeHtml(state.query.trim())} ✕</button>`);
+  if (state.onlyFav) chips.push(`<button class="af-chip" data-clear="fav" type="button">${pxIcon('star-fill', 12)}我的收藏 ${pxIcon('close', 10)}</button>`);
+  if (state.category !== '全部') chips.push(`<button class="af-chip" data-clear="cat" type="button">分类：${escapeHtml(state.category)} ${pxIcon('close', 10)}</button>`);
+  if (state.status !== '全部') chips.push(`<button class="af-chip" data-clear="status" type="button">进度：${escapeHtml(state.status)} ${pxIcon('close', 10)}</button>`);
+  state.tags.forEach((t) => chips.push(`<button class="af-chip" data-clear-tag="${escapeHtml(t)}" type="button">${escapeHtml(t)} ${pxIcon('close', 10)}</button>`));
+  if (state.query.trim()) chips.push(`<button class="af-chip" data-clear="query" type="button">搜索：${escapeHtml(state.query.trim())} ${pxIcon('close', 10)}</button>`);
 
   const bar = $('active-filters');
   if (!chips.length) { bar.hidden = true; bar.innerHTML = ''; return; }
@@ -307,14 +288,12 @@ function renderFeatured() {
   const sec = $('featured-section');
   if (activeFilterCount() > 0 || !state.games.length) { sec.hidden = true; return; }
   const g = state.games.find((x) => x.featured) || state.games[0];
-  const media = g.cover
-    ? imgTag(g.cover, g.title)
-    : `${POKEBALL_SVG}<span class="cover-initial">${escapeHtml(coverInitial(g.title))}</span>`;
+  const media = g.cover ? imgTag(g.cover, g.title) : pxIcon('pokeball', 48);
 
   sec.innerHTML = `
-    <div class="featured-media" style="background:${hashGradient(g.id)}">
+    <div class="featured-media">
       ${media}
-      <span class="featured-kicker">★ 本期精选推荐</span>
+      <span class="featured-kicker">${pxIcon('star-fill', 13)}本期精选推荐</span>
     </div>
     <div class="featured-body">
       <div class="featured-meta">
@@ -326,7 +305,7 @@ function renderFeatured() {
       <h2>${escapeHtml(g.title)}</h2>
       <p>${escapeHtml(g.description || '')}</p>
       <div class="featured-actions">
-        <button class="btn" type="button" data-open="${escapeHtml(g.id)}">查看详情与下载 →</button>
+        <button class="btn" type="button" data-open="${escapeHtml(g.id)}">查看详情与下载 ${pxIcon('arrow-right', 13)}</button>
         <span class="muted">更新于 ${escapeHtml(g.updatedAt || '-')}</span>
       </div>
     </div>`;
@@ -361,7 +340,7 @@ function renderGames() {
   const empty = $('empty-state');
   if (!list.length) {
     grid.innerHTML = '';
-    $('empty-text').textContent = state.onlyFav && activeFilterCount() === 1 ? '还没有收藏任何游戏，点击卡片左上角 ★ 即可收藏' : '没有找到符合条件的游戏资源';
+    $('empty-text').textContent = state.onlyFav && activeFilterCount() === 1 ? '还没有收藏任何游戏，点击卡片左上角星标即可收藏' : '没有找到符合条件的游戏资源';
     $('btn-reset-filter').hidden = activeFilterCount() === 0;
     empty.hidden = false;
     return;
@@ -370,14 +349,12 @@ function renderGames() {
   empty.hidden = true;
   grid.innerHTML = list.map((g) => {
     const fav = state.favs.has(g.id);
-    const cover = g.cover
-      ? imgTag(g.cover, g.title)
-      : `${POKEBALL_SVG}<span class="cover-initial" aria-hidden="true">${escapeHtml(coverInitial(g.title))}</span>`;
+    const cover = g.cover ? imgTag(g.cover, g.title) : pxIcon('pokeball', 44);
     return `
       <article class="card" tabindex="0" role="button" data-id="${escapeHtml(g.id)}" aria-label="查看 ${escapeHtml(g.title)} 详情">
-        <div class="card-cover" style="background:${hashGradient(g.id)}">
+        <div class="card-cover">
           ${cover}
-          <button class="card-fav-btn ${fav ? 'active' : ''}" type="button" data-fav="${escapeHtml(g.id)}" aria-label="${fav ? '取消收藏' : '收藏'}" title="${fav ? '取消收藏' : '加入收藏'}">${fav ? '★' : '☆'}</button>
+          <button class="card-fav-btn ${fav ? 'active' : ''}" type="button" data-fav="${escapeHtml(g.id)}" aria-label="${fav ? '取消收藏' : '收藏'}" title="${fav ? '取消收藏' : '加入收藏'}">${pxIcon(fav ? 'star-fill' : 'star', 14)}</button>
           ${isUpdated(g) ? '<span class="update-badge">NEW 更新</span>' : ''}
           ${g.platform ? `<span class="platform-chip">${escapeHtml(g.platform)}</span>` : ''}
         </div>
@@ -389,10 +366,10 @@ function renderGames() {
           </div>
           <h3 class="card-title">${escapeHtml(g.title)}</h3>
           <p class="card-desc">${escapeHtml(g.description || '')}</p>
-          <div class="card-tags">${(g.tags || []).slice(0, 4).map((t) => `<span class="tag-pill"># ${escapeHtml(t)}</span>`).join('')}</div>
+          <div class="card-tags">${(g.tags || []).slice(0, 4).map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}</div>
           <div class="card-footer">
             <span>${escapeHtml(g.updatedAt || '-')}</span>
-            <span class="card-cta">查看详情 →</span>
+            <span class="card-cta">查看详情 ${pxIcon('arrow-right', 12)}</span>
           </div>
         </div>
       </article>`;
@@ -406,7 +383,7 @@ function renderAll() {
   renderGames();
 }
 
-/* ========== 详情页（双栏转化布局） ========== */
+/* ========== 详情页 ========== */
 function installSteps(g) {
   if (Array.isArray(g.install) && g.install.length) return g.install;
   const p = String(g.platform || '').toLowerCase();
@@ -422,27 +399,27 @@ function buildDetailBody(g) {
     <div class="detail-main">
       ${(g.images || []).length ? `
         <div>
-          <div class="section-title">✦ 游戏截图 <span class="muted">（点击放大预览）</span></div>
+          <div class="section-title">${pxIcon('image', 15)}游戏截图 <span class="muted">点击放大预览</span></div>
           <div class="gallery">
             ${g.images.map((src, i) => `<button type="button" data-shot="${i}" aria-label="查看第 ${i + 1} 张截图">${imgTag(src, `${g.title} 截图 ${i + 1}`)}</button>`).join('')}
           </div>
         </div>` : ''}
       <div>
-        <div class="section-title">✦ 游戏简介</div>
+        <div class="section-title">${pxIcon('book', 15)}游戏简介</div>
         <p class="detail-desc">${escapeHtml(g.description || '暂无简介')}</p>
       </div>
       ${(g.features || []).length ? `
         <div>
-          <div class="section-title">✦ 游戏特色</div>
+          <div class="section-title">${pxIcon('star-fill', 14)}游戏特色</div>
           <ul class="feature-list">${g.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
         </div>` : ''}
       <div>
-        <div class="section-title">✦ 安装与运行</div>
+        <div class="section-title">${pxIcon('wrench', 14)}安装与运行</div>
         <ol class="install-list">${installSteps(g).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
       </div>
       ${(g.changelog || []).length ? `
         <div class="changelog">
-          <div class="section-title">✦ 更新日志</div>
+          <div class="section-title">${pxIcon('clock', 14)}更新日志</div>
           ${g.changelog.map((c, i) => `
             <details ${i === 0 ? 'open' : ''}>
               <summary><span>${escapeHtml(c.version || '')}</span><span class="muted">${escapeHtml(c.date || '')}</span></summary>
@@ -451,7 +428,7 @@ function buildDetailBody(g) {
         </div>` : ''}
       ${(g.faq || []).length ? `
         <div class="changelog">
-          <div class="section-title">✦ 常见问题</div>
+          <div class="section-title">${pxIcon('help', 14)}常见问题</div>
           ${g.faq.map((f) => `<details><summary><span>${escapeHtml(f.q)}</span></summary><ul><li>${escapeHtml(f.a)}</li></ul></details>`).join('')}
         </div>` : ''}
     </div>`;
@@ -459,7 +436,7 @@ function buildDetailBody(g) {
   const sideCol = `
     <aside class="detail-side">
       <div class="side-box">
-        <div class="side-box-title">✦ 网盘资源下载</div>
+        <div class="side-box-title">${pxIcon('download', 14)}网盘资源下载</div>
         <div class="link-list">
           ${(g.links || []).length ? g.links.map((l, i) => `
             <div class="link-card">
@@ -467,13 +444,13 @@ function buildDetailBody(g) {
                 <strong>${escapeHtml(l.name || '网盘下载')}</strong>
                 ${l.code ? `<span class="code-badge">${escapeHtml(l.code)}</span>` : '<span class="muted">无提取码</span>'}
               </div>
-              <button class="btn btn-block" type="button" data-link="${i}">${l.code ? '复制提取码并前往' : '直接打开网盘'}</button>
+              <button class="btn btn-block" type="button" data-link="${i}">${pxIcon('download', 13)}${l.code ? '复制提取码并前往' : '直接打开网盘'}</button>
             </div>`).join('') : '<p class="muted">暂无下载链接</p>'}
         </div>
       </div>
 
       <div class="side-box">
-        <div class="side-box-title">✦ 参数与规格</div>
+        <div class="side-box-title">${pxIcon('gamepad', 14)}参数与规格</div>
         <div class="spec-list">
           <div class="spec-row"><span>当前版本</span><strong>${escapeHtml(g.version || '-')}</strong></div>
           <div class="spec-row"><span>完结进度</span><strong>${escapeHtml(g._status)}</strong></div>
@@ -488,11 +465,11 @@ function buildDetailBody(g) {
 
   const relatedHtml = related.length ? `
     <div class="related-wrap">
-      <div class="section-title">✦ 更多游戏推荐</div>
+      <div class="section-title">${pxIcon('pokeball', 15)}更多游戏推荐</div>
       <div class="related-grid">
         ${related.map((r) => `
           <button class="related-item" type="button" data-open="${escapeHtml(r.id)}">
-            <span class="related-thumb" style="background:${hashGradient(r.id)}">${r.cover ? imgTag(r.cover, r.title) : escapeHtml(coverInitial(r.title))}</span>
+            <span class="related-thumb">${r.cover ? imgTag(r.cover, r.title) : pxIcon('pokeball', 20)}</span>
             <span style="min-width:0"><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml([r._cat, r.version].filter(Boolean).join(' · '))}</span></span>
           </button>`).join('')}
       </div>
@@ -519,10 +496,13 @@ function openDetail(id, { push = true } = {}) {
     renderAll();
   }
 
-  $('detail-banner').style.background = hashGradient(g.id);
   $('detail-title').textContent = g.title || '';
   $('detail-subtitle').textContent = g.subtitle || '';
-  $('detail-badges').innerHTML = [g._cat, g._status, ...(g.tags || [])].map((t) => `<span>${escapeHtml(t)}</span>`).join('');
+  $('detail-badges').innerHTML = [
+    statusBadge(g._status),
+    `<span class="badge badge-ver">${escapeHtml(g._cat)}</span>`,
+    ...(g.tags || []).map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`),
+  ].join('');
   $('detail-body').innerHTML = buildDetailBody(g);
   $('detail-body').scrollTop = 0;
   updateDetailFavBtn();
@@ -563,7 +543,7 @@ function routeFromHash() {
 function toggleFav(id) {
   if (!id) return;
   if (state.favs.has(id)) { state.favs.delete(id); showToast('已取消收藏'); }
-  else { state.favs.add(id); showToast('★ 已加入收藏'); }
+  else { state.favs.add(id); showToast('已加入收藏'); }
   localStorage.setItem(STORAGE_FAVS, JSON.stringify([...state.favs]));
   updateDetailFavBtn();
   renderAll();
@@ -571,7 +551,7 @@ function toggleFav(id) {
 function updateDetailFavBtn() {
   const btn = $('detail-fav-btn');
   const fav = state.favs.has(state.currentGameId);
-  btn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+  btn.innerHTML = `${pxIcon(fav ? 'star-fill' : 'star', 13)}<span>${fav ? '已收藏' : '收藏'}</span>`;
   btn.classList.toggle('active', fav);
 }
 
@@ -631,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!state.games.length) return;
     const g = state.games[Math.floor(Math.random() * state.games.length)];
     openDetail(g.id);
-    showToast(`🎲 随机推荐：${g.title}`);
+    showToast(`随机推荐：${g.title}`);
   });
 
   $('btn-fav-nav').addEventListener('click', () => { state.onlyFav = !state.onlyFav; renderAll(); });
@@ -641,7 +621,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('notice-wrap').hidden = true;
   });
 
-  // 搜索
   const input = $('search-input');
   let timer = null;
   input.addEventListener('input', () => {
@@ -656,7 +635,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAll(); input.focus();
   });
 
-  // 左侧筛选委托
   $('filter-sidebar').addEventListener('click', (e) => {
     const cat = e.target.closest('[data-cat]');
     if (cat) { state.category = cat.dataset.cat; renderAll(); return; }
@@ -672,7 +650,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-sidebar-reset').addEventListener('click', resetAllFilters);
   $('btn-reset-filter').addEventListener('click', resetAllFilters);
 
-  // 已选胶囊清空
   $('active-filters').addEventListener('click', (e) => {
     const c = e.target.closest('[data-clear]');
     if (c) {
@@ -688,12 +665,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ct) { state.tags.delete(ct.dataset.clearTag); renderAll(); }
   });
 
-  // 移动端抽屉
   $('btn-open-drawer').addEventListener('click', () => setDrawer(true));
   $('btn-close-drawer').addEventListener('click', () => setDrawer(false));
   $('drawer-backdrop').addEventListener('click', () => setDrawer(false));
 
-  // 主区域卡片与精选点击
   document.querySelector('.main-col').addEventListener('click', (e) => {
     const favBtn = e.target.closest('[data-fav]');
     if (favBtn) { e.stopPropagation(); toggleFav(favBtn.dataset.fav); return; }
@@ -708,7 +683,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card && e.target === card) { e.preventDefault(); openDetail(card.dataset.id); }
   });
 
-  // 详情弹窗内交互
   $('detail-body').addEventListener('click', async (e) => {
     const rel = e.target.closest('[data-open]');
     if (rel) { openDetail(rel.dataset.open); return; }
@@ -720,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (linkBtn) {
       const l = g.links[Number(linkBtn.dataset.link)];
       if (!l) return;
-      if (l.code) showToast((await copyText(l.code)) ? `✨ 已复制提取码：${l.code}` : `提取码：${l.code}`);
+      if (l.code) showToast((await copyText(l.code)) ? `已复制提取码：${l.code}` : `提取码：${l.code}`);
       if (l.url) window.open(l.url, '_blank', 'noopener');
     }
   });
@@ -730,7 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const g = state.games.find((x) => x.id === state.currentGameId);
     if (!g) return;
     const url = `${location.origin}${location.pathname}#/game/${encodeURIComponent(g.id)}`;
-    showToast((await copyText(url)) ? '🔗 分享链接已复制' : url);
+    showToast((await copyText(url)) ? '分享链接已复制' : url);
   });
   $('modal-close').addEventListener('click', closeDetail);
   $('modal-backdrop').addEventListener('click', closeDetail);

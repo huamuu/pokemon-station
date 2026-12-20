@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#7c5cff">
+  <meta name="theme-color" content="#ffffff">
   <title>宝可梦同人资源站</title>
   <meta name="description" content="宝可梦同人游戏资源站：精选 PC / GBA 宝可梦同人游戏与中文汉化整合，支持多维筛选、截图画廊、更新日志与网盘下载。">
   <link rel="canonical" href="https://huamuu.github.io/pokemon-station/">
 
-  <!-- Open Graph / 社交分享卡片 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="宝可梦同人资源站">
   <meta property="og:title" content="宝可梦同人资源站">
@@ -27,15 +26,224 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <!-- 全站像素风 SVG 图标精灵库（16x16 像素网格，crispEdges 锐利像素渲染） -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="px-pokeball" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="5" y="1" width="6" height="1" fill="currentColor"/>
+      <rect x="3" y="2" width="2" height="1" fill="currentColor"/><rect x="11" y="2" width="2" height="1" fill="currentColor"/>
+      <rect x="2" y="3" width="1" height="2" fill="currentColor"/><rect x="13" y="3" width="1" height="2" fill="currentColor"/>
+      <rect x="1" y="5" width="1" height="6" fill="currentColor"/><rect x="14" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="2" y="11" width="1" height="2" fill="currentColor"/><rect x="13" y="11" width="1" height="2" fill="currentColor"/>
+      <rect x="3" y="13" width="2" height="1" fill="currentColor"/><rect x="11" y="13" width="2" height="1" fill="currentColor"/>
+      <rect x="5" y="14" width="6" height="1" fill="currentColor"/>
+      <rect x="5" y="2" width="6" height="1" fill="#E03E3E"/>
+      <rect x="3" y="3" width="10" height="2" fill="#E03E3E"/>
+      <rect x="2" y="5" width="12" height="2" fill="#E03E3E"/>
+      <rect x="2" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="7" width="4" height="2" fill="currentColor"/>
+      <rect x="6" y="6" width="4" height="1" fill="currentColor"/><rect x="6" y="9" width="4" height="1" fill="currentColor"/>
+      <rect x="6" y="7" width="1" height="2" fill="currentColor"/><rect x="9" y="7" width="1" height="2" fill="currentColor"/>
+      <rect x="7" y="7" width="2" height="2" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="px-search" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="4" y="2" width="5" height="1" fill="currentColor"/>
+      <rect x="3" y="3" width="1" height="1" fill="currentColor"/><rect x="9" y="3" width="1" height="1" fill="currentColor"/>
+      <rect x="2" y="4" width="1" height="5" fill="currentColor"/><rect x="10" y="4" width="1" height="5" fill="currentColor"/>
+      <rect x="3" y="9" width="1" height="1" fill="currentColor"/><rect x="9" y="9" width="1" height="1" fill="currentColor"/>
+      <rect x="4" y="10" width="5" height="1" fill="currentColor"/>
+      <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+      <rect x="12" y="12" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-dice" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="1" width="12" height="1" fill="currentColor"/>
+      <rect x="2" y="14" width="12" height="1" fill="currentColor"/>
+      <rect x="1" y="2" width="1" height="12" fill="currentColor"/>
+      <rect x="14" y="2" width="1" height="12" fill="currentColor"/>
+      <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="4" width="2" height="2" fill="currentColor"/>
+      <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="4" y="10" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-star" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="2" fill="currentColor"/>
+      <rect x="6" y="3" width="1" height="2" fill="currentColor"/><rect x="9" y="3" width="1" height="2" fill="currentColor"/>
+      <rect x="1" y="5" width="5" height="1" fill="currentColor"/><rect x="10" y="5" width="5" height="1" fill="currentColor"/>
+      <rect x="2" y="6" width="1" height="2" fill="currentColor"/><rect x="13" y="6" width="1" height="2" fill="currentColor"/>
+      <rect x="3" y="8" width="2" height="1" fill="currentColor"/><rect x="11" y="8" width="2" height="1" fill="currentColor"/>
+      <rect x="4" y="9" width="1" height="2" fill="currentColor"/><rect x="11" y="9" width="1" height="2" fill="currentColor"/>
+      <rect x="3" y="11" width="1" height="3" fill="currentColor"/><rect x="12" y="11" width="1" height="3" fill="currentColor"/>
+      <rect x="4" y="13" width="2" height="1" fill="currentColor"/><rect x="10" y="13" width="2" height="1" fill="currentColor"/>
+      <rect x="6" y="12" width="4" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-star-fill" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="2" fill="currentColor"/>
+      <rect x="6" y="3" width="4" height="2" fill="currentColor"/>
+      <rect x="1" y="5" width="14" height="2" fill="currentColor"/>
+      <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+      <rect x="4" y="9" width="8" height="2" fill="currentColor"/>
+      <rect x="3" y="11" width="10" height="2" fill="currentColor"/>
+      <rect x="3" y="13" width="3" height="1" fill="currentColor"/><rect x="10" y="13" width="3" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-moon" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="6" y="2" width="4" height="1" fill="currentColor"/>
+      <rect x="4" y="3" width="3" height="1" fill="currentColor"/>
+      <rect x="3" y="4" width="3" height="2" fill="currentColor"/>
+      <rect x="2" y="6" width="3" height="4" fill="currentColor"/>
+      <rect x="3" y="10" width="3" height="2" fill="currentColor"/>
+      <rect x="4" y="12" width="8" height="1" fill="currentColor"/>
+      <rect x="6" y="13" width="5" height="1" fill="currentColor"/>
+      <rect x="9" y="11" width="4" height="1" fill="currentColor"/>
+      <rect x="11" y="10" width="2" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-sun" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="2" fill="currentColor"/>
+      <rect x="7" y="13" width="2" height="2" fill="currentColor"/>
+      <rect x="1" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="13" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+      <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+      <rect x="3" y="11" width="2" height="2" fill="currentColor"/>
+      <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+      <rect x="6" y="5" width="4" height="6" fill="currentColor"/>
+      <rect x="5" y="6" width="6" height="4" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-refresh" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="5" y="2" width="6" height="2" fill="currentColor"/>
+      <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="5" width="4" height="1" fill="currentColor"/>
+      <rect x="12" y="2" width="2" height="3" fill="currentColor"/>
+      <rect x="3" y="4" width="2" height="3" fill="currentColor"/>
+      <rect x="2" y="7" width="2" height="3" fill="currentColor"/>
+      <rect x="3" y="10" width="2" height="2" fill="currentColor"/>
+      <rect x="5" y="12" width="6" height="2" fill="currentColor"/>
+      <rect x="11" y="10" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-filter" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="1" y="2" width="14" height="2" fill="currentColor"/>
+      <rect x="3" y="4" width="10" height="2" fill="currentColor"/>
+      <rect x="5" y="6" width="6" height="2" fill="currentColor"/>
+      <rect x="6" y="8" width="4" height="4" fill="currentColor"/>
+      <rect x="7" y="12" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-sort" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="4" y="2" width="2" height="11" fill="currentColor"/>
+      <rect x="3" y="3" width="4" height="1" fill="currentColor"/>
+      <rect x="2" y="4" width="6" height="1" fill="currentColor"/>
+      <rect x="10" y="3" width="2" height="11" fill="currentColor"/>
+      <rect x="8" y="11" width="6" height="1" fill="currentColor"/>
+      <rect x="9" y="12" width="4" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-grid" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="2" width="5" height="5" fill="currentColor"/>
+      <rect x="9" y="2" width="5" height="5" fill="currentColor"/>
+      <rect x="2" y="9" width="5" height="5" fill="currentColor"/>
+      <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-list" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="3" width="2" height="2" fill="currentColor"/><rect x="6" y="3" width="8" height="2" fill="currentColor"/>
+      <rect x="2" y="7" width="2" height="2" fill="currentColor"/><rect x="6" y="7" width="8" height="2" fill="currentColor"/>
+      <rect x="2" y="11" width="2" height="2" fill="currentColor"/><rect x="6" y="11" width="8" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+      <rect x="5" y="5" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/>
+      <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="5" y="9" width="2" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+      <rect x="3" y="11" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-share" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="2" width="2" height="8" fill="currentColor"/>
+      <rect x="5" y="4" width="2" height="1" fill="currentColor"/><rect x="9" y="4" width="2" height="1" fill="currentColor"/>
+      <rect x="6" y="3" width="4" height="1" fill="currentColor"/>
+      <rect x="2" y="8" width="2" height="6" fill="currentColor"/><rect x="12" y="8" width="2" height="6" fill="currentColor"/>
+      <rect x="2" y="12" width="12" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-download" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="2" width="2" height="7" fill="currentColor"/>
+      <rect x="4" y="7" width="8" height="1" fill="currentColor"/>
+      <rect x="5" y="8" width="6" height="1" fill="currentColor"/>
+      <rect x="6" y="9" width="4" height="1" fill="currentColor"/>
+      <rect x="7" y="10" width="2" height="1" fill="currentColor"/>
+      <rect x="2" y="12" width="12" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-bell" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="2" fill="currentColor"/>
+      <rect x="5" y="3" width="6" height="2" fill="currentColor"/>
+      <rect x="4" y="5" width="8" height="4" fill="currentColor"/>
+      <rect x="3" y="9" width="10" height="2" fill="currentColor"/>
+      <rect x="2" y="11" width="12" height="1" fill="currentColor"/>
+      <rect x="6" y="13" width="4" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-image" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="1" y="2" width="14" height="1" fill="currentColor"/><rect x="1" y="13" width="14" height="1" fill="currentColor"/>
+      <rect x="1" y="3" width="1" height="10" fill="currentColor"/><rect x="14" y="3" width="1" height="10" fill="currentColor"/>
+      <rect x="4" y="5" width="2" height="2" fill="currentColor"/>
+      <rect x="3" y="11" width="10" height="1" fill="currentColor"/>
+      <rect x="4" y="10" width="3" height="1" fill="currentColor"/><rect x="8" y="9" width="4" height="2" fill="currentColor"/>
+      <rect x="9" y="8" width="2" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-book" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="2" width="12" height="1" fill="currentColor"/><rect x="2" y="13" width="12" height="1" fill="currentColor"/>
+      <rect x="2" y="3" width="2" height="10" fill="currentColor"/><rect x="13" y="3" width="1" height="10" fill="currentColor"/>
+      <rect x="6" y="5" width="5" height="1" fill="currentColor"/><rect x="6" y="8" width="5" height="1" fill="currentColor"/>
+      <rect x="6" y="11" width="3" height="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-gamepad" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="3" y="4" width="10" height="1" fill="currentColor"/>
+      <rect x="2" y="5" width="12" height="6" fill="currentColor"/>
+      <rect x="1" y="6" width="14" height="4" fill="currentColor"/>
+      <rect x="2" y="11" width="3" height="2" fill="currentColor"/><rect x="11" y="11" width="3" height="2" fill="currentColor"/>
+      <rect x="4" y="6" width="1" height="3" fill="var(--bg)"/><rect x="3" y="7" width="3" height="1" fill="var(--bg)"/>
+      <rect x="11" y="6" width="1" height="1" fill="var(--bg)"/><rect x="10" y="8" width="1" height="1" fill="var(--bg)"/>
+      <rect x="12" y="8" width="1" height="1" fill="var(--bg)"/>
+    </symbol>
+    <symbol id="px-arrow-right" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="7" width="10" height="2" fill="currentColor"/>
+      <rect x="9" y="4" width="2" height="2" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/>
+      <rect x="9" y="10" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-arrow-left" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="4" y="7" width="10" height="2" fill="currentColor"/>
+      <rect x="5" y="4" width="2" height="2" fill="currentColor"/><rect x="3" y="6" width="2" height="4" fill="currentColor"/>
+      <rect x="5" y="10" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-clock" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="5" y="1" width="6" height="1" fill="currentColor"/><rect x="5" y="14" width="6" height="1" fill="currentColor"/>
+      <rect x="3" y="2" width="2" height="1" fill="currentColor"/><rect x="11" y="2" width="2" height="1" fill="currentColor"/>
+      <rect x="2" y="3" width="1" height="2" fill="currentColor"/><rect x="13" y="3" width="1" height="2" fill="currentColor"/>
+      <rect x="1" y="5" width="1" height="6" fill="currentColor"/><rect x="14" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="2" y="11" width="1" height="2" fill="currentColor"/><rect x="13" y="11" width="1" height="2" fill="currentColor"/>
+      <rect x="3" y="13" width="2" height="1" fill="currentColor"/><rect x="11" y="13" width="2" height="1" fill="currentColor"/>
+      <rect x="7" y="4" width="2" height="5" fill="currentColor"/><rect x="9" y="7" width="3" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-help" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="5" y="2" width="6" height="2" fill="currentColor"/>
+      <rect x="4" y="4" width="2" height="2" fill="currentColor"/><rect x="10" y="4" width="2" height="3" fill="currentColor"/>
+      <rect x="8" y="7" width="2" height="2" fill="currentColor"/><rect x="7" y="9" width="2" height="2" fill="currentColor"/>
+      <rect x="7" y="12" width="2" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-wrench" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="9" y="1" width="3" height="2" fill="currentColor"/><rect x="8" y="2" width="2" height="4" fill="currentColor"/>
+      <rect x="12" y="3" width="3" height="3" fill="currentColor"/><rect x="10" y="5" width="4" height="2" fill="currentColor"/>
+      <rect x="7" y="6" width="3" height="3" fill="currentColor"/><rect x="5" y="8" width="3" height="3" fill="currentColor"/>
+      <rect x="3" y="10" width="3" height="3" fill="currentColor"/><rect x="2" y="12" width="3" height="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="px-tag" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="2" width="6" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="4" fill="currentColor"/>
+      <rect x="4" y="4" width="2" height="2" fill="currentColor"/>
+      <rect x="8" y="4" width="2" height="2" fill="currentColor"/><rect x="4" y="8" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="10" width="2" height="2" fill="currentColor"/>
+      <rect x="12" y="8" width="2" height="2" fill="currentColor"/><rect x="8" y="12" width="2" height="2" fill="currentColor"/>
+      <rect x="10" y="10" width="2" height="2" fill="currentColor"/>
+    </symbol>
+  </svg>
 
   <div class="app-shell">
-    <!-- 顶栏（Modrinth / Steam 风格：品牌 + 全局搜索 + 快捷动作） -->
+    <!-- 顶栏（Notion 极简顶栏 + 全局搜索 + 像素图标操作） -->
     <header class="topbar">
       <div class="topbar-inner">
         <a href="./" class="brand" aria-label="返回首页">
-          <img src="avatar.webp" alt="Logo" class="brand-avatar" width="36" height="36">
+          <img src="avatar.webp" alt="Logo" class="brand-avatar" width="32" height="32">
           <div class="brand-text">
             <strong id="site-title">宝可梦同人资源站</strong>
             <span>PC / GBA 同人汉化整合</span>
@@ -43,77 +251,92 @@
         </a>
 
         <label class="global-search">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <svg class="px search-icon" width="15" height="15"><use href="#px-search"/></svg>
           <input id="search-input" type="search" placeholder="搜索游戏名、底版、平台、作者或标签..." autocomplete="off" aria-label="搜索游戏">
           <kbd class="kbd-hint" id="kbd-hint">/</kbd>
-          <button id="btn-clear-search" class="clear-btn" type="button" hidden aria-label="清空搜索">✕</button>
+          <button id="btn-clear-search" class="clear-btn" type="button" hidden aria-label="清空搜索">
+            <svg class="px" width="12" height="12"><use href="#px-close"/></svg>
+          </button>
         </label>
 
         <div class="topbar-actions">
           <button id="btn-random" class="action-pill" type="button" title="随机推荐一款游戏">
-            <span aria-hidden="true">🎲</span>
+            <svg class="px" width="15" height="15"><use href="#px-dice"/></svg>
             <span class="action-label">手气不错</span>
           </button>
           <button id="btn-fav-nav" class="action-pill" type="button" title="查看我的收藏" aria-pressed="false">
-            <span aria-hidden="true">★</span>
+            <svg class="px" width="15" height="15"><use href="#px-star-fill"/></svg>
             <span class="action-label">收藏</span>
             <span id="count-fav" class="pill-count">0</span>
           </button>
           <button id="btn-theme" class="icon-btn" type="button" title="切换深色 / 浅色模式" aria-label="切换主题">
-            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <svg id="theme-icon" class="px" width="16" height="16"><use href="#px-moon"/></svg>
           </button>
           <button id="btn-refresh" class="icon-btn" type="button" title="刷新资源列表" aria-label="刷新资源列表">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <svg class="px" width="16" height="16"><use href="#px-refresh"/></svg>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- 公告条（细长不占首屏） -->
+    <!-- Notion Callout 风格细公告条 -->
     <div id="notice-wrap" class="notice-wrap" hidden>
       <div class="notice-bar">
-        <span class="notice-dot" aria-hidden="true">✦</span>
+        <svg class="px notice-icon" width="16" height="16"><use href="#px-bell"/></svg>
         <span id="notice-text" class="notice-text"></span>
-        <button id="notice-close" class="notice-close" type="button" aria-label="关闭公告">✕</button>
+        <button id="notice-close" class="notice-close" type="button" aria-label="关闭公告">
+          <svg class="px" width="12" height="12"><use href="#px-close"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- 主工作区：桌面端左侧多维筛选栏 + 右侧目录画廊（itch.io / Modrinth / PokéHarbor 混合范式） -->
+    <!-- 主工作区：Notion 风格暖灰左侧筛选栏 + 纯净右侧内容区 -->
     <div class="workspace">
-      <!-- 左侧多维筛选边栏（移动端为滑出抽屉） -->
       <aside id="filter-sidebar" class="sidebar" aria-label="筛选条件">
         <div class="sidebar-mobile-head">
           <strong>筛选资源</strong>
-          <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="关闭筛选">✕</button>
+          <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="关闭筛选">
+            <svg class="px" width="14" height="14"><use href="#px-close"/></svg>
+          </button>
         </div>
 
         <div class="sidebar-card">
           <div class="sidebar-profile">
-            <img src="avatar.webp" alt="" class="sidebar-avatar" width="44" height="44">
+            <svg class="px sidebar-logo" width="32" height="32"><use href="#px-pokeball"/></svg>
             <div class="sidebar-profile-meta">
               <strong id="hero-title">宝可梦同人资源站</strong>
               <span id="site-subtitle">PC / GBA 汉化整合</span>
             </div>
           </div>
           <div class="sidebar-stats">
-            <div><strong id="stat-total">-</strong><span>收录游戏</span></div>
+            <div><strong id="stat-total">-</strong><span>收录</span></div>
             <div><strong id="stat-completed">-</strong><span>已完结</span></div>
             <div><strong id="stat-latest">-</strong><span>最近更新</span></div>
           </div>
         </div>
 
         <div class="filter-group">
-          <div class="filter-title">平台分类</div>
+          <div class="filter-title">
+            <svg class="px" width="14" height="14"><use href="#px-gamepad"/></svg>
+            <span>平台分类</span>
+          </div>
           <div id="cat-list" class="filter-list"></div>
         </div>
 
         <div class="filter-group">
-          <div class="filter-title">完结进度</div>
+          <div class="filter-title">
+            <svg class="px" width="14" height="14"><use href="#px-clock"/></svg>
+            <span>完结进度</span>
+          </div>
           <div id="status-list" class="filter-list"></div>
         </div>
 
         <div class="filter-group">
-          <div class="filter-title">热门标签 <span class="muted">（可多选）</span></div>
+          <div class="filter-title">
+            <svg class="px" width="14" height="14"><use href="#px-tag"/></svg>
+            <span>标签筛选</span>
+            <span class="muted">多选</span>
+          </div>
           <div id="tag-list" class="tag-cloud"></div>
         </div>
 
@@ -121,16 +344,13 @@
       </aside>
       <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
 
-      <!-- 右侧主内容区 -->
       <main class="main-col">
-        <!-- 精选主推位（PokéHarbor / TapTap 风格，仅未筛选时展示） -->
         <section id="featured-section" class="featured-card" hidden></section>
 
-        <!-- 工具栏：移动端筛选按钮 + 结果计数 + 排序 + 网格/列表双视图切换 -->
         <div class="toolbar">
           <div class="toolbar-left">
             <button id="btn-open-drawer" class="tool-btn mobile-only" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              <svg class="px" width="14" height="14"><use href="#px-filter"/></svg>
               <span>筛选</span>
               <span id="mobile-filter-badge" class="pill-count" hidden>0</span>
             </button>
@@ -140,30 +360,26 @@
 
           <div class="toolbar-right">
             <button id="sort-btn" class="tool-btn" type="button" title="点击切换排序方式">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>
+              <svg class="px" width="14" height="14"><use href="#px-sort"/></svg>
               <span id="sort-label">最近更新</span>
             </button>
 
             <div class="view-switch" role="group" aria-label="视图切换">
               <button class="view-btn active" data-view="grid" type="button" title="网格卡片视图" aria-label="网格视图" aria-pressed="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <svg class="px" width="14" height="14"><use href="#px-grid"/></svg>
               </button>
               <button class="view-btn" data-view="list" type="button" title="紧凑列表视图" aria-label="列表视图" aria-pressed="false">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                <svg class="px" width="14" height="14"><use href="#px-list"/></svg>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- 已选筛选条件胶囊条（itch.io / Modrinth 范式） -->
         <div id="active-filters" class="active-filters" hidden></div>
-
-        <!-- 游戏列表（网格 / 列表双模式） -->
         <div id="game-grid" class="game-grid" aria-live="polite"></div>
 
-        <!-- 空状态 -->
         <div id="empty-state" class="empty-state" hidden>
-          <div class="empty-icon" aria-hidden="true">✨</div>
+          <svg class="px empty-icon" width="40" height="40"><use href="#px-gamepad"/></svg>
           <p id="empty-text">没有找到匹配的游戏资源</p>
           <button id="btn-reset-filter" class="btn btn-soft" type="button" hidden>重置筛选条件</button>
         </div>
@@ -179,18 +395,20 @@
     </footer>
   </div>
 
-  <!-- 游戏详情弹窗（Steam / itch.io 双栏转化布局 + 手机底部抽屉） -->
+  <!-- 游戏详情弹窗（Notion 页面感 + 双栏下载） -->
   <div id="detail-modal" class="modal" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
       <div class="sheet-handle" aria-hidden="true"></div>
       <div id="detail-banner" class="modal-banner">
         <div class="modal-banner-btns">
-          <button id="detail-fav-btn" class="banner-pill-btn" type="button">☆ 收藏</button>
+          <button id="detail-fav-btn" class="banner-pill-btn" type="button"></button>
           <button id="detail-share-btn" class="banner-btn" type="button" aria-label="复制分享链接" title="复制分享链接">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+            <svg class="px" width="14" height="14"><use href="#px-share"/></svg>
           </button>
-          <button id="modal-close" class="banner-btn" type="button" aria-label="关闭详情">✕</button>
+          <button id="modal-close" class="banner-btn" type="button" aria-label="关闭详情">
+            <svg class="px" width="14" height="14"><use href="#px-close"/></svg>
+          </button>
         </div>
         <div class="modal-banner-content">
           <div id="detail-badges" class="modal-banner-tags"></div>
@@ -205,10 +423,16 @@
 
   <!-- 截图大图查看器 -->
   <div id="lightbox" class="lightbox" hidden>
-    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="关闭大图">✕</button>
-    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一张">‹</button>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="关闭大图">
+      <svg class="px" width="16" height="16"><use href="#px-close"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一张">
+      <svg class="px" width="18" height="18"><use href="#px-arrow-left"/></svg>
+    </button>
     <img id="lb-img" alt="游戏截图">
-    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一张">›</button>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一张">
+      <svg class="px" width="18" height="18"><use href="#px-arrow-right"/></svg>
+    </button>
     <div class="lb-counter" id="lb-counter"></div>
   </div>
 
