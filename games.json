@@ -3,7 +3,7 @@
     "title": "huamuu · 宝可梦同人资源站",
     "subtitle": "精选宝可梦 PC / GBA 同人游戏与中文汉化整合",
     "author": "huamuu",
-    "notice": "欢迎来到 huamuu 的宝可梦同人资源站 ✨ 当前为模板演示数据，点击卡片可体验截图、更新日志与网盘下载。"
+    "notice": "欢迎来到 huamuu 的宝可梦同人资源站 ✨ 当前为演示数据，支持左侧多维筛选、网格/列表双视图与随机逛逛。"
   },
   "games": [
     {
@@ -13,10 +13,15 @@
       "version": "v1.0.0",
       "updatedAt": "2026-12-20",
       "platform": "PC / RPG Maker XP",
-      "tags": ["PC同人", "中文汉化", "RPG", "完结"],
-      "cover": "",
+      "category": "PC同人",
+      "status": "已完结",
+      "base": "RPG Maker XP / Essentials",
+      "size": "860 MB",
+      "featured": true,
+      "tags": ["中文汉化", "RPG", "Mega进化", "原创地区"],
+      "cover": "demo-shot-1.webp",
       "authors": { "original": "原作者团队", "translation": "汉化组" },
-      "description": "这是一条用于展示页面效果的示例游戏数据。你可以直接编辑根目录下的 games.json 文件，将其替换为你的真实宝可梦同人游戏资源信息。",
+      "description": "这是一条用于展示页面效果的示例游戏数据。采用全原创地区与主线剧情，包含完整中文汉化与多世代宝可梦图鉴。你可以直接编辑 games.json 替换为真实资源。",
       "features": [
         "原创地区与全新主线剧情，探索感十足",
         "支持 Mega 进化与多世代宝可梦图鉴",
@@ -28,7 +33,7 @@
         { "name": "夸克网盘", "url": "https://pan.quark.cn/", "code": "" }
       ],
       "changelog": [
-        { "version": "v1.0.0", "date": "2026-12-20", "items": ["完整剧情汉化完成", "修复部分对话框文字溢出问题", "新增中文字体"] },
+        { "version": "v1.0.0", "date": "2026-12-20", "items": ["完整剧情汉化完成", "修复部分对话框文字溢出问题", "新增高清中文字体"] },
         { "version": "v0.9.0", "date": "2026-11-28", "items": ["前六个道馆剧情汉化", "道具与招式说明汉化"] }
       ],
       "faq": [
@@ -43,15 +48,21 @@
       "version": "v2.1.0",
       "updatedAt": "2026-12-18",
       "platform": "GBA 模拟器",
-      "tags": ["GBA改版", "中文汉化", "高难度"],
-      "cover": "",
+      "category": "GBA改版",
+      "status": "已完结",
+      "base": "绿宝石 386 引擎",
+      "size": "32 MB",
+      "featured": false,
+      "tags": ["中文汉化", "高难度", "九世代图鉴", "随机模式"],
+      "cover": "demo-shot-2.webp",
       "authors": { "original": "ROM Hack 作者", "translation": "汉化者" },
-      "description": "经典绿宝石引擎魔改演示条目，支持多平台 GBA 模拟器运行。修改 version 字段后，用户端卡片右上角会自动亮起「更新」角标。",
+      "description": "经典绿宝石引擎魔改演示条目，支持电脑与手机多平台 GBA 模拟器运行。收录至第九世代图鉴与现代特性，修改 version 字段即可触发「NEW 更新」角标。",
       "features": [
         "收录至第九世代图鉴与现代招式特性",
         "内置经验分享与便捷快捷键优化",
         "支持随机模式与多种挑战难度选项"
       ],
+      "images": ["demo-shot-2.webp", "demo-shot-3.webp"],
       "links": [
         { "name": "夸克网盘", "url": "https://pan.quark.cn/", "code": "abcd" }
       ],
@@ -66,14 +77,20 @@
       "version": "v0.8.5",
       "updatedAt": "2026-12-10",
       "platform": "PC / 安卓 JoiPlay",
-      "tags": ["PC同人", "中文汉化", "连载中"],
-      "cover": "",
+      "category": "安卓可玩",
+      "status": "连载中",
+      "base": "RPG Maker XP / mkxp-z",
+      "size": "1.1 GB",
+      "featured": false,
+      "tags": ["中文汉化", "半开放世界", "多结局"],
+      "cover": "demo-shot-3.webp",
       "authors": { "original": "同人作者", "translation": "汉化组" },
-      "description": "第三条演示数据，用于展示首页「最近更新」推荐位与多平台安装说明。实际使用时请替换或删除。",
+      "description": "半开放世界多结局宝可梦同人演示条目，支持 PC 直玩与安卓 JoiPlay 游玩。实际使用时请替换为你的真实游戏条目。",
       "features": [
-        "手机端通过 JoiPlay 即可游玩",
-        "半开放世界与多结局分支"
+        "手机端通过 JoiPlay 即可流畅游玩",
+        "半开放世界探索与多结局剧情分支"
       ],
+      "images": ["demo-shot-3.webp", "demo-shot-1.webp"],
       "install": [
         "电脑：解压后双击 Game.exe 运行",
         "安卓：安装 JoiPlay 与 RPG Maker 插件，在 JoiPlay 中添加游戏并选择 Game.exe",

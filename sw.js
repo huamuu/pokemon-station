@@ -1,6 +1,6 @@
 // Service Worker：离线可用 + 二次访问秒开
 // 修改了页面文件后，把 CACHE_VERSION 加 1 即可让用户端更新缓存
-const CACHE_VERSION = 'pkmn-station-v3';
+const CACHE_VERSION = 'pkmn-station-v4';
 const SHELL = [
   './',
   './index.html',
