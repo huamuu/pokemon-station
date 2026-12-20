@@ -2,6 +2,16 @@ const STORAGE_FAVS = 'pkmn_station_favs_v1';
 const STORAGE_SEEN = 'pkmn_station_seen_versions_v1';
 const STORAGE_THEME = 'pkmn_station_theme_v1';
 
+// 为无封面图的游戏自动匹配柔和梦幻渐变卡面
+const COVER_GRADIENTS = [
+  'linear-gradient(135deg, #7c5cff 0%, #c084fc 55%, #ff7aa8 100%)',
+  'linear-gradient(135deg, #3b82f6 0%, #38bdf8 55%, #818cf8 100%)',
+  'linear-gradient(135deg, #f43f5e 0%, #fb7185 55%, #fbbf24 100%)',
+  'linear-gradient(135deg, #10b981 0%, #34d399 55%, #38bdf8 100%)',
+  'linear-gradient(135deg, #8b5cf6 0%, #ec4899 60%, #f97316 100%)',
+  'linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%)',
+];
+
 const state = {
   games: [],
   activeTab: 'all',
@@ -13,6 +23,15 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+
+function hashGradient(id) {
+  const s = String(id || 'pkmn');
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  }
+  return COVER_GRADIENTS[h % COVER_GRADIENTS.length];
+}
 
 function showToast(msg) {
   const el = $('toast');
@@ -27,8 +46,7 @@ function showToast(msg) {
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_THEME);
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = saved || (prefersDark ? 'dark' : 'light');
-  applyTheme(theme);
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
 }
 
 function applyTheme(theme) {
@@ -70,13 +88,17 @@ async function loadGames(force = false) {
       if (data.site.title) {
         document.title = data.site.title;
         $('site-title').textContent = data.site.title;
+        $('hero-title').textContent = data.site.title;
       }
       if (data.site.subtitle) {
         $('site-subtitle').textContent = data.site.subtitle;
       }
+      if (data.site.author) {
+        $('footer-author').textContent = data.site.author;
+      }
       const noticeBar = $('notice-bar');
       if (data.site.notice) {
-        noticeBar.textContent = data.site.notice;
+        $('notice-text').textContent = data.site.notice;
         noticeBar.hidden = false;
       } else {
         noticeBar.hidden = true;
@@ -85,7 +107,6 @@ async function loadGames(force = false) {
 
     state.games = Array.isArray(data.games) ? data.games : [];
 
-    // 首次访问记录当前版本，之后版本变更时自动亮起更新角标
     let changed = false;
     for (const g of state.games) {
       if (g.id && g.version && !(g.id in state.seenVersions)) {
@@ -95,15 +116,32 @@ async function loadGames(force = false) {
     }
     if (changed) saveSeen();
 
+    updateStats();
     renderTags();
     renderGames();
-    if (force) showToast('资源列表已刷新');
+    if (force) showToast('✨ 资源列表已刷新');
   } catch (err) {
     console.error(err);
     $('game-grid').innerHTML = '';
-    $('empty-text').textContent = '加载 games.json 失败，请检查文件是否存在或通过本地服务器/GitHub Pages 访问。';
+    $('empty-text').textContent = '加载 games.json 失败，请通过 GitHub Pages 或本地服务器访问。';
     $('empty-state').hidden = false;
   }
+}
+
+function updateStats() {
+  const total = state.games.length;
+  const favCount = state.games.filter((g) => state.favs.has(g.id)).length;
+  const latest = state.games
+    .map((g) => g.updatedAt)
+    .filter(Boolean)
+    .sort()
+    .pop() || '-';
+
+  $('stat-total').textContent = total;
+  $('stat-fav').textContent = favCount;
+  $('stat-latest').textContent = latest;
+  $('count-all').textContent = total;
+  $('count-fav').textContent = favCount;
 }
 
 function renderTags() {
@@ -133,7 +171,15 @@ function getFilteredGames() {
       if (state.activeTab === 'fav' && !state.favs.has(g.id)) return false;
       if (state.activeTag !== '全部' && !(g.tags || []).includes(state.activeTag)) return false;
       if (!q) return true;
-      const hay = [g.title, g.subtitle, g.platform, g.description, ...(g.tags || [])]
+      const hay = [
+        g.title,
+        g.subtitle,
+        g.platform,
+        g.description,
+        g.authors?.original,
+        g.authors?.translation,
+        ...(g.tags || []),
+      ]
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
@@ -147,16 +193,17 @@ function getFilteredGames() {
 }
 
 function renderGames() {
-  $('count-all').textContent = state.games.length;
-  $('count-fav').textContent = state.games.filter((g) => state.favs.has(g.id)).length;
-
+  updateStats();
   const list = getFilteredGames();
   const grid = $('game-grid');
   const empty = $('empty-state');
+  const resetBtn = $('btn-reset-filter');
 
   if (!list.length) {
     grid.innerHTML = '';
-    $('empty-text').textContent = state.activeTab === 'fav' ? '还没有收藏任何游戏哦' : '暂无匹配的游戏资源';
+    const hasFilter = state.query.trim() || state.activeTag !== '全部' || state.activeTab === 'fav';
+    $('empty-text').textContent = state.activeTab === 'fav' ? '还没有收藏任何游戏，点开喜欢的游戏收藏吧' : '没有找到匹配的游戏资源';
+    resetBtn.hidden = !hasFilter;
     empty.hidden = false;
     return;
   }
@@ -166,27 +213,31 @@ function renderGames() {
     .map((g) => {
       const updated = isUpdated(g);
       const fav = state.favs.has(g.id);
-      const coverHtml = g.cover
+      const grad = hashGradient(g.id);
+      const coverInner = g.cover
         ? `<img src="${escapeHtml(g.cover)}" alt="${escapeHtml(g.title)}" loading="lazy">`
-        : `<span>${escapeHtml(g.title)}</span>`;
+        : `<span class="cover-title-text">${escapeHtml(g.title)}</span>`;
 
       return `
         <article class="card" data-id="${escapeHtml(g.id)}">
-          <div class="card-cover">
-            ${coverHtml}
-            ${fav ? '<span class="fav-dot">★ 已收藏</span>' : ''}
-            ${updated ? '<span class="update-badge">有更新</span>' : ''}
+          <div class="card-cover" style="background: ${grad}">
+            ${coverInner}
+            ${fav ? '<span class="fav-dot">★ 收藏</span>' : ''}
+            ${updated ? '<span class="update-badge">NEW 更新</span>' : ''}
+            ${g.platform ? `<span class="platform-chip">${escapeHtml(g.platform)}</span>` : ''}
           </div>
           <div class="card-body">
-            <h3 class="card-title">${escapeHtml(g.title)}</h3>
-            <div class="card-meta">
-              ${g.version ? `<span>版本 ${escapeHtml(g.version)}</span>` : ''}
-              ${g.platform ? `<span>· ${escapeHtml(g.platform)}</span>` : ''}
-              ${g.updatedAt ? `<span>· ${escapeHtml(g.updatedAt)}</span>` : ''}
+            <div class="card-head">
+              <h3 class="card-title">${escapeHtml(g.title)}</h3>
+              ${g.version ? `<span class="version-pill">${escapeHtml(g.version)}</span>` : ''}
             </div>
             <p class="card-desc">${escapeHtml(g.description)}</p>
             <div class="card-tags">
-              ${(g.tags || []).map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
+              ${(g.tags || []).map((t) => `<span class="tag-pill"># ${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div class="card-footer">
+              <span>更新于 ${escapeHtml(g.updatedAt || '-')}</span>
+              <span class="card-cta">查看详情 →</span>
             </div>
           </div>
         </article>
@@ -210,20 +261,25 @@ function openDetail(id) {
     renderGames();
   }
 
+  $('detail-banner').style.background = hashGradient(game.id);
   $('detail-title').textContent = game.title || '';
   $('detail-subtitle').textContent = game.subtitle || '';
+  $('detail-tags-top').innerHTML = (game.tags || [])
+    .map((t) => `<span>${escapeHtml(t)}</span>`)
+    .join('');
+  $('detail-meta-strip').textContent = [game.platform, game.version, game.updatedAt].filter(Boolean).join(' · ');
   updateDetailFavBtn();
 
   const featuresHtml = (game.features || []).length
     ? `<div>
-        <div class="section-title">游戏特色</div>
+        <div class="section-title">✦ 游戏特色</div>
         <ul class="feature-list">${game.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
       </div>`
     : '';
 
   const linksHtml = (game.links || []).length
     ? `<div>
-        <div class="section-title">资源下载</div>
+        <div class="section-title">✦ 网盘下载</div>
         <div class="link-list">
           ${game.links
             .map(
@@ -231,10 +287,10 @@ function openDetail(id) {
             <div class="link-row">
               <div>
                 <strong>${escapeHtml(l.name || '网盘下载')}</strong>
-                ${l.code ? `<span class="muted"> · 提取码：<code>${escapeHtml(l.code)}</code></span>` : ''}
+                ${l.code ? `<span class="code-badge">提取码 ${escapeHtml(l.code)}</span>` : ''}
               </div>
               <button class="btn" data-link-idx="${idx}" type="button">
-                ${l.code ? '复制提取码并打开' : '打开链接'}
+                ${l.code ? '复制提取码并前往' : '打开网盘'}
               </button>
             </div>`
             )
@@ -253,7 +309,7 @@ function openDetail(id) {
       )}</strong></div>
     </div>
     <div>
-      <div class="section-title">游戏简介</div>
+      <div class="section-title">✦ 游戏简介</div>
       <p>${escapeHtml(game.description || '暂无简介')}</p>
     </div>
     ${featuresHtml}
@@ -267,7 +323,7 @@ function openDetail(id) {
       if (link.code && navigator.clipboard) {
         try {
           await navigator.clipboard.writeText(link.code);
-          showToast(`已复制提取码：${link.code}`);
+          showToast(`✨ 已复制提取码：${link.code}`);
         } catch {
           showToast(`提取码：${link.code}`);
         }
@@ -305,14 +361,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('btn-refresh').addEventListener('click', () => loadGames(true));
 
-  $('search-input').addEventListener('input', (e) => {
+  const searchInput = $('search-input');
+  const clearBtn = $('btn-clear-search');
+  searchInput.addEventListener('input', (e) => {
     state.query = e.target.value;
+    clearBtn.hidden = !state.query;
     renderGames();
   });
 
-  document.querySelectorAll('.tab').forEach((tab) => {
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    state.query = '';
+    clearBtn.hidden = true;
+    renderGames();
+    searchInput.focus();
+  });
+
+  $('btn-reset-filter').addEventListener('click', () => {
+    searchInput.value = '';
+    state.query = '';
+    clearBtn.hidden = true;
+    state.activeTag = '全部';
+    state.activeTab = 'all';
+    document.querySelectorAll('.seg-btn').forEach((t) => t.classList.toggle('active', t.dataset.tab === 'all'));
+    renderTags();
+    renderGames();
+  });
+
+  document.querySelectorAll('.seg-btn').forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.seg-btn').forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
       state.activeTab = tab.dataset.tab;
       renderGames();
@@ -326,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('已取消收藏');
     } else {
       state.favs.add(state.currentGameId);
-      showToast('已加入收藏');
+      showToast('★ 已加入收藏');
     }
     saveFavs();
     updateDetailFavBtn();
@@ -337,6 +415,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('modal-backdrop').addEventListener('click', closeDetail);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('detail-modal').hidden) closeDetail();
+    if (e.key === '/' && document.activeElement !== searchInput && $('detail-modal').hidden) {
+      e.preventDefault();
+      searchInput.focus();
+    }
   });
 
   loadGames();
