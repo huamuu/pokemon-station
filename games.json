@@ -1,0 +1,68 @@
+{
+  "site": {
+    "title": "宝可梦同人资源站",
+    "subtitle": "精选宝可梦 PC / GBA 同人游戏与汉化整合",
+    "notice": "欢迎来到宝可梦同人资源站！点击游戏卡片查看详情与网盘下载，修改 games.json 即可随时更新资源。"
+  },
+  "games": [
+    {
+      "id": "demo-dark-light",
+      "title": "宝可梦：示例改版（模板演示）",
+      "subtitle": "Pokemon Demo Edition · 完整剧情汉化版",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-20",
+      "platform": "PC / RPG Maker XP",
+      "tags": ["PC同人", "中文汉化", "RPG", "完结"],
+      "cover": "",
+      "authors": {
+        "original": "原作者团队",
+        "translation": "汉化组"
+      },
+      "description": "这是一条用于展示页面效果的示例游戏数据。你可以直接编辑根目录下的 games.json 文件，将其替换为你的真实宝可梦同人游戏资源信息。",
+      "features": [
+        "原创地区与全新主线剧情",
+        "支持 Mega 进化与多世代宝可梦",
+        "内含完整中文汉化与攻略说明"
+      ],
+      "links": [
+        {
+          "name": "百度网盘",
+          "url": "https://pan.baidu.com/",
+          "code": "1234"
+        },
+        {
+          "name": "夸克网盘",
+          "url": "https://pan.quark.cn/",
+          "code": ""
+        }
+      ]
+    },
+    {
+      "id": "demo-gba-hack",
+      "title": "宝可梦：星辰绿宝石（模板演示）",
+      "subtitle": "Pokemon Starlight Emerald · GBA 改版",
+      "version": "v2.1.0",
+      "updatedAt": "2026-12-18",
+      "platform": "GBA 模拟器",
+      "tags": ["GBA改版", "中文汉化", "高难度"],
+      "cover": "",
+      "authors": {
+        "original": "ROM Hack 作者",
+        "translation": "汉化者"
+      },
+      "description": "经典绿宝石引擎魔改演示条目，支持多平台 GBA 模拟器运行。修改 version 字段后，用户端卡片右上角会自动亮起「更新」角标。",
+      "features": [
+        "收录至第九世代图鉴与新特性",
+        "现代经验分享与快捷功能优化",
+        "内置随机模式与挑战难度选项"
+      ],
+      "links": [
+        {
+          "name": "夸克网盘",
+          "url": "https://pan.quark.cn/",
+          "code": "abcd"
+        }
+      ]
+    }
+  ]
+}

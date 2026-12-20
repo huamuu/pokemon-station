@@ -1,0 +1,16 @@
+{
+  "name": "宝可梦同人资源站",
+  "short_name": "宝可梦资源站",
+  "description": "宝可梦同人游戏与汉化资源分享站",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#6C5CE7",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

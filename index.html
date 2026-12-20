@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="description" content="宝可梦同人游戏与汉化资源分享站">
+  <title>宝可梦同人资源站</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="icon.svg" alt="Logo" class="brand-logo">
+          <div>
+            <h1 id="site-title">宝可梦同人资源站</h1>
+            <p id="site-subtitle">精选宝可梦 PC / GBA 同人游戏与汉化整合</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-theme" class="icon-btn" type="button" title="切换深色/浅色模式" aria-label="切换主题">
+            <span id="theme-icon">🌙</span>
+          </button>
+          <button id="btn-refresh" class="icon-btn" type="button" title="刷新资源列表" aria-label="刷新">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" type="search" placeholder="搜索游戏名称、平台或标签..." autocomplete="off">
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="all" type="button">全部资源 <span id="count-all" class="badge">0</span></button>
+          <button class="tab" data-tab="fav" type="button">我的收藏 <span id="count-fav" class="badge">0</span></button>
+        </div>
+      </div>
+
+      <div id="tag-bar" class="tag-bar"></div>
+    </header>
+
+    <main class="container">
+      <div id="notice-bar" class="notice-bar" hidden></div>
+      <div id="game-grid" class="game-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-emoji">🎮</div>
+        <p id="empty-text">暂无匹配的游戏资源</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by GitHub Pages · 纯静态零依赖资源站</p>
+    </footer>
+  </div>
+
+  <!-- 游戏详情弹窗 -->
+  <div id="detail-modal" class="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2 id="detail-title"></h2>
+          <p id="detail-subtitle" class="muted"></p>
+        </div>
+        <div class="modal-header-actions">
+          <button id="detail-fav-btn" class="btn btn-outline" type="button">☆ 收藏</button>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
