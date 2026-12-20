@@ -215,9 +215,8 @@ async function loadGames(force = false) {
 
   $('source-hint').textContent = `数据源：${SOURCES[state.sourceIndex].name}`;
   const site = data.site || {};
-  if (site.title) { document.title = site.title; $('hero-title').textContent = site.title; }
+  if (site.title) { document.title = site.title; $('hero-title').textContent = site.title; $('site-title').textContent = site.title; }
   if (site.subtitle) $('site-subtitle').textContent = site.subtitle;
-  if (site.author) { $('footer-author').textContent = site.author; $('site-title').textContent = site.author; }
   if (site.notice && localStorage.getItem(STORAGE_NOTICE) !== site.notice) {
     $('notice-text').textContent = site.notice;
     $('notice-wrap').hidden = false;
